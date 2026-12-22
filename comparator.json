@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SignCommutator.ABC.joint_square",
+    "SignCommutator.ABC.budget",
+    "SignCommutator.ABC.positive",
+    "SignCommutator.ABC.rational_endpoint",
+    "SignCommutator.ABC.sign_commutator",
+    "SignCommutator.ABC.scalar_endpoint",
+    "SignCommutator.ABC.Sharp.moments",
+    "SignCommutator.ABC.Sharp.three_orbits",
+    "SignCommutator.ABC.Sharp.concrete",
+    "SignCommutator.ABC.Sharp.above",
+    "SignCommutator.ABC.Sharp.threshold",
+    "SignCommutator.ABC.Sharp.optimal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,125 @@
+version: "v0.4"
+project:
+  name: "The optimal positivity budget for a sign-matrix commutator"
+  description: >-
+    The uniform common constant for strict positivity under the two directional
+    moment conditions is exactly 1/25. The endpoint holds for rational rows;
+    for every larger budget a finite sign matrix has a nonzero null direction.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.NT, math.FA]
+  msc2020: [15A45, 15B48, 11C20]
+
+sources:
+  - title: "The abc conjecture"
+    authors: [OpenAI]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/build/main.tex"
+    type: paper
+    location: "Family 383, 11 December 2026; lines 1902–1909 and 2211–2272"
+    relationship: adapts
+    note: "The sign-matrix moment assumptions and the commutator in the Koszul argument. The sharp common budget and matching finite obstructions refine this source."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/383.md"
+    relationship: independent
+    note: "Upstream Lean scope for Family 383. No upstream theorem or proof code is imported."
+
+fidelity:
+  divergences: >-
+    We replace the sufficient 1/10000 by the optimal 1/25 only for positivity of
+    the displayed quadratic form. The theorems do not address optimality for
+    freeness, the Koszul complex or the abc conjecture.
+status:
+  scope: >-
+    The 12 theorems on commutator positivity and the optimal constant 1/25 are
+    proved and listed in one Comparator configuration. The companion modules
+    described in README.md are compiled and covered by the same axiom audit; they
+    are not Comparator targets. Counts exclude only the intentional isolated
+    statement holes of Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: SignCommutator.ABC.joint_square
+      file: CommutatorAndRank.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.budget
+      file: CommutatorAndRank.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.positive
+      file: CommutatorAndRank.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.rational_endpoint
+      file: CommutatorAndRank.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.sign_commutator
+      file: CommutatorAndRank.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.scalar_endpoint
+      file: CommutatorAndRank.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.Sharp.moments
+      file: SharpBudget.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.Sharp.three_orbits
+      file: SharpBudget.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.Sharp.concrete
+      file: SharpBudget.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.Sharp.above
+      file: SharpBudget.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.Sharp.threshold
+      file: SharpBudget.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: SignCommutator.ABC.Sharp.optimal
+      file: SharpBudget.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4 and Mathlib with lake, leanchecker, and Comparator.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed.

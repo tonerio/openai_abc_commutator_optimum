@@ -1,0 +1,32 @@
+name = "openai_abc_commutator_optimum"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Formulas"
+
+[[lean_lib]]
+name = "CommutatorAndRank"
+
+[[lean_lib]]
+name = "SharpBudget"
+
+[[lean_lib]]
+name = "Staircase"
+
+[[lean_lib]]
+name = "SimplexMoment"
+
+[[lean_lib]]
+name = "VandermondeValuation"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
